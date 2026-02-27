@@ -4072,6 +4072,15 @@ interface RedisCommander<Context extends ClientContext = { type: "default" }> {
   hpexpire(...args: [key: RedisKey, milliseconds: number | string, lt: 'LT', fieldsToken: 'FIELDS', numfields: number | string, ...fields: (string | Buffer)[]]): Result<number[], Context>;
 
   /**
+   * Returns the TTL in milliseconds of one or more hash fields.
+   * - _group_: hash
+   * - _complexity_: O(N) where N is the number of specified fields
+   * - _since_: 7.4.0
+   */
+  hpttl(...args: [key: RedisKey, fieldsToken: 'FIELDS', numfields: number | string, ...fields: (string | Buffer)[], callback: Callback<number[]>]): Result<number[], Context>;
+  hpttl(...args: [key: RedisKey, fieldsToken: 'FIELDS', numfields: number | string, ...fields: (string | Buffer)[]]): Result<number[], Context>;
+
+  /**
    * Get one or multiple random fields from a hash
    * - _group_: hash
    * - _complexity_: O(N) where N is the number of fields returned
@@ -4222,6 +4231,15 @@ interface RedisCommander<Context extends ClientContext = { type: "default" }> {
     field: string | Buffer,
     callback?: Callback<number>
   ): Result<number, Context>;
+
+  /**
+   * Returns the TTL in seconds of one or more hash fields.
+   * - _group_: hash
+   * - _complexity_: O(N) where N is the number of specified fields
+   * - _since_: 7.4.0
+   */
+  httl(...args: [key: RedisKey, fieldsToken: 'FIELDS', numfields: number | string, ...fields: (string | Buffer)[], callback: Callback<number[]>]): Result<number[], Context>;
+  httl(...args: [key: RedisKey, fieldsToken: 'FIELDS', numfields: number | string, ...fields: (string | Buffer)[]]): Result<number[], Context>;
 
   /**
    * Get all the values in a hash
